@@ -5,3 +5,6 @@ OpenSubtitles/
 subtitles*.jsonl
 hu.zip
 hu.zip.part
+
+# preprocessing caches
+cache_form_*.pkl
