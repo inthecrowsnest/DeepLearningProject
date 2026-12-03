@@ -11,14 +11,14 @@ The Milestone 1 README is in [`README_m1.md`](README_m1.md).
 
 | What | File |
 |---|---|
-| **Notebook (runs top to bottom)** | [`teamXX_milestone2.ipynb`](teamXX_milestone2.ipynb) |
+| **Notebook (runs top to bottom)** | [`teamWinners_milestone2.ipynb`](teamWinners_milestone2.ipynb) |
 | Data the notebook uses | `tokens_dataset_updated.csv`, `labeled_words.csv` (in this repo) |
-| Report | [`teamXX_milestone2.pdf`](teamXX_milestone2.pdf) |
+| Report | [`teamWinners_milestone2.pdf`](teamWinners_milestone2.pdf) |
 
 ## How to run the notebook
 
 ### Option A: Google Colab
-1. Open https://colab.research.google.com, then File → Open notebook → GitHub, and pick `inthecrowsnest/DeepLearningProject` → `teamXX_milestone2.ipynb`.
+1. Open https://colab.research.google.com, then File → Open notebook → GitHub, and pick `inthecrowsnest/DeepLearningProject` → `teamWinners_milestone2.ipynb`.
 2. Runtime → Change runtime type → **T4 GPU**.
 3. Runtime → **Run all**.
 
@@ -29,7 +29,7 @@ The first code cell clones this repo and installs `transformers`, `peft` and `sc
 git clone https://github.com/inthecrowsnest/DeepLearningProject.git
 cd DeepLearningProject
 pip install -r requirements.txt jupyter
-jupyter notebook teamXX_milestone2.ipynb      # then Kernel → Restart & Run All
+jupyter notebook teamWinners_milestone2.ipynb      # then Kernel → Restart & Run All
 ```
 The full run takes about 13 minutes on a laptop GPU. huBERT is downloaded from Hugging Face on first use.
 
@@ -54,7 +54,7 @@ No difference between models is larger than the smallest meaningful difference (
 
 | File | Purpose |
 |---|---|
-| `teamXX_milestone2.ipynb` | **Milestone 2 notebook** |
+| `teamWinners_milestone2.ipynb` | **Milestone 2 notebook** |
 | `m2_*.ipynb`, `m2_*.pdf` | earlier M2 experiments and their write-ups (huBERT probe, fine-tuning, error analysis, two-class variants) |
 | `preprocessing_updated.py` | subtitles → labeled words with counts |
 | `tokens_dataset_updated.csv` | the data the notebook uses |
