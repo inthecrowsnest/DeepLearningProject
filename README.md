@@ -20,9 +20,11 @@ The Milestone 1 README is in [`README_m1.md`](README_m1.md).
 ### Option A: Google Colab
 1. Open https://colab.research.google.com, then File → Open notebook → GitHub, and pick `inthecrowsnest/DeepLearningProject` → `teamWinners_milestone2.ipynb`.
 2. Runtime → Change runtime type → **T4 GPU**.
-3. Runtime → **Run all**.
+3. Runtime → **Run all**. It takes about 15 minutes on a T4.
 
-The first code cell clones this repo and installs `transformers`, `peft` and `scikit-learn==1.9.1`. The scikit-learn version is pinned because older versions split the folds differently, which changes the numbers.
+The first code cell clones this repo and installs `transformers`, `peft` and `scikit-learn==1.9.1`. The scikit-learn version is pinned because older versions split the folds differently, which changes the numbers. The submitted outputs come from this Colab run.
+
+The two huBERT fine-tuning experiments (X2, X4) save their predictions to `checkpoints/`. To rerun without retraining them, set `RETRAIN = False` in the setup cell after a first full run.
 
 ### Option B: locally
 ```bash
@@ -31,7 +33,7 @@ cd DeepLearningProject
 pip install -r requirements.txt jupyter
 jupyter notebook teamWinners_milestone2.ipynb      # then Kernel → Restart & Run All
 ```
-The full run takes about 13 minutes on a laptop GPU. huBERT is downloaded from Hugging Face on first use.
+huBERT is downloaded from Hugging Face on first use. Fine-tuning on a laptop GPU or another library version gives slightly different numbers than the submitted Colab run; the conclusions do not change.
 
 ## Setup and results
 
@@ -40,15 +42,15 @@ The full run takes about 13 minutes on a laptop GPU. huBERT is downloaded from H
 | Model | Macro-F1 (mean ± std over 5 folds) |
 |---|---|
 | Majority class | 0.155 ± 0.000 |
-| Length only | 0.400 ± 0.021 |
-| B: char 2–4-gram TF-IDF + logistic regression | 0.621 ± 0.024 |
-| R0: char-GRU (3 seeds) | 0.601 ± 0.019 |
-| X1: frozen huBERT + logistic regression | 0.632 ± 0.019 |
-| X2: fine-tuned huBERT, 4 layers (3 seeds) | 0.640 ± 0.030 |
-| X4: LoRA on huBERT, 4 layers (3 seeds) | 0.652 ± 0.029 |
-| **X3: ensemble of B + X1** | **0.666 ± 0.038** |
+| Length only | 0.401 ± 0.021 |
+| B: char 2–4-gram TF-IDF + logistic regression | 0.628 ± 0.012 |
+| R0: char-GRU (3 seeds) | 0.608 ± 0.010 |
+| X1: frozen huBERT + logistic regression | 0.629 ± 0.016 |
+| X2: fine-tuned huBERT, 4 layers (3 seeds) | 0.636 ± 0.023 |
+| X4: LoRA on huBERT, 4 layers (3 seeds) | 0.648 ± 0.030 |
+| **X3: ensemble of B + X1** | **0.667 ± 0.032** |
 
-No difference between models is larger than the smallest meaningful difference (0.077). LoRA is better than full fine-tuning in all 5 folds, by +0.012.
+The smallest meaningful difference is 0.048 macro-F1. The ensemble beats the M1 char-GRU by more than that (+0.059, better in 5/5 folds); every other difference between models is within it. LoRA is slightly better than full fine-tuning (+0.013, 4/5 folds) while training 0.19% of the weights.
 
 ## Repository layout
 
